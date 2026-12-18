@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Lumen",
+  "version": "1.0.0",
+  "description": "清新克制的广告屏蔽。拦截广告请求，隐藏广告字样，并支持点选模板与固定参数。",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Lumen — 澄净广告屏蔽",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service_worker.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ad_ruleset",
+        "enabled": true,
+        "path": "rules/ad_rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/ad_engine.js", "content/ad_cosmetic.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

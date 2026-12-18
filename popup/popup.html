@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumen</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="10" fill="#1E7A62"/>
+            <circle cx="16" cy="16" r="7.2" stroke="#F4FBF7" stroke-width="1.6"/>
+            <circle cx="16" cy="16" r="2.1" fill="#F4FBF7"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Lumen</span>
+          <span class="brand-sub">澄净屏蔽</span>
+        </span>
+      </div>
+      <button class="quiet" type="button" id="resetBtn" title="恢复默认，自定义规则会保留">恢复默认</button>
+    </header>
+
+    <section class="site">
+      <div class="site-copy">
+        <span class="eyebrow">当前网站</span>
+        <span class="domain" id="domainText">—</span>
+      </div>
+      <button class="pill" type="button" id="whitelistBtn">本站放行</button>
+    </section>
+
+    <section class="hero">
+      <div>
+        <h1>广告屏蔽</h1>
+        <p id="statusLine">网络、字样与模板一起处理</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="adblockEnabled">
+        <span class="track"></span>
+      </label>
+    </section>
+
+    <section class="stats" aria-label="拦截统计">
+      <div class="stat">
+        <span class="stat-num" id="netBlockedVal">0</span>
+        <span class="stat-label">网络已拦截</span>
+      </div>
+      <span class="stat-line" aria-hidden="true"></span>
+      <div class="stat">
+        <span class="stat-num" id="cosBlockedVal">0</span>
+        <span class="stat-label">页面已净化</span>
+      </div>
+    </section>
+
+    <section class="sheet">
+      <label class="row">
+        <span class="copy">
+          <span class="row-title">横幅与信息流</span>
+          <span class="row-desc">藏起常见推广位</span>
+        </span>
+        <span class="switch sm">
+          <input type="checkbox" id="adCosmetic">
+          <span class="track"></span>
+        </span>
+      </label>
+      <label class="row">
+        <span class="copy">
+          <span class="row-title">视频贴片</span>
+          <span class="row-desc">自动跳过并静音</span>
+        </span>
+        <span class="switch sm">
+          <input type="checkbox" id="adVideoSkip">
+          <span class="track"></span>
+        </span>
+      </label>
+      <label class="row">
+        <span class="copy">
+          <span class="row-title">广告字样</span>
+          <span class="row-desc">「广告」「推广」「赞助」连同卡片隐藏</span>
+        </span>
+        <span class="switch sm">
+          <input type="checkbox" id="adTextDetect">
+          <span class="track"></span>
+        </span>
+      </label>
+    </section>
+
+    <section class="sheet custom">
+      <div class="sheet-head">
+        <span class="copy">
+          <span class="row-title">自定义模板</span>
+          <span class="row-desc">点选控件按模板屏蔽，可固定一个参数</span>
+        </span>
+        <label class="switch sm">
+          <input type="checkbox" id="adCustom">
+          <span class="track"></span>
+        </label>
+      </div>
+      <button class="pick" type="button" id="pickElementBtn">点选页面元素</button>
+      <p class="hint" id="pickHint" hidden></p>
+      <div class="rules" id="customRuleList"></div>
+    </section>
+  </div>
+  <script src="../content/ad_engine.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
